@@ -1,0 +1,16 @@
+{
+  "name": "kamp-coding-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GMV per 10-minute block, top products and a dashboard for one live shopping stream.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "report": "node scripts/report.mjs data/kamp-live-orders-sample.csv",
+    "test": "node --test",
+    "verify": "python3 scripts/verify.py data/kamp-live-orders-sample.csv"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

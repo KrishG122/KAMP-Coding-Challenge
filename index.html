@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live stream recap</title>
+  <meta name="description" content="GMV every 10 minutes, top products and what to push next, from one live shopping stream's order export.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div>
+        <p class="eyebrow" id="stream-when">Live shopping stream</p>
+        <h1>Live stream recap</h1>
+        <p class="lede" id="stream-source">Loading the order export…</p>
+      </div>
+      <div class="file-actions">
+        <label class="button">
+          <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+          Load another export
+        </label>
+        <p class="hint">or drop a CSV anywhere on the page</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="calls" id="calls">
+    <div class="wrap calls-inner">
+      <span class="calls-title">Judgment calls</span>
+      <fieldset class="segmented" aria-label="Refunded orders">
+        <legend>Refunded orders</legend>
+        <label><input type="radio" name="refunds" value="exclude" checked><span>Leave out</span></label>
+        <label><input type="radio" name="refunds" value="include"><span>Count</span></label>
+      </fieldset>
+      <fieldset class="segmented" aria-label="Blank quantity">
+        <legend>Blank quantity</legend>
+        <label><input type="radio" name="blankQty" value="one" checked><span>Count as 1</span></label>
+        <label><input type="radio" name="blankQty" value="drop"><span>Drop the row</span></label>
+      </fieldset>
+      <span class="calls-note">My defaults are selected. Every number below updates when you switch.</span>
+    </div>
+  </div>
+
+  <main class="wrap" id="main">
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="headline" aria-label="Totals">
+      <div class="hero">
+        <p class="label">GMV</p>
+        <p class="hero-value" id="hero-gmv">–</p>
+        <p class="hero-sub" id="hero-sub"></p>
+      </div>
+      <dl class="tiles" id="tiles"></dl>
+    </section>
+
+    <section class="panel note" aria-labelledby="note-title">
+      <div class="panel-head">
+        <h2 id="note-title">Note to the host</h2>
+        <p>What tonight's orders say about the next stream. Written from the numbers, so it changes with the data.</p>
+      </div>
+      <ol class="note-list" id="note"></ol>
+    </section>
+
+    <section class="panel" aria-labelledby="blocks-title">
+      <div class="panel-head">
+        <h2 id="blocks-title">GMV every 10 minutes</h2>
+        <p id="blocks-sub">Sales after discounts, per block. Hover a column for the breakdown.</p>
+      </div>
+      <div class="chart" id="chart-blocks"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="table-title">
+        <div class="panel-head">
+          <h2 id="table-title">Block by block</h2>
+          <p>The same numbers as the chart above.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="data" id="table-blocks"></table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="top-title">
+        <div class="panel-head">
+          <h2 id="top-title">Top 3 products by GMV</h2>
+          <p id="top-sub"></p>
+        </div>
+        <ol class="podium" id="podium"></ol>
+        <p class="aside" id="rank-sensitivity" hidden></p>
+        <h3 class="minor">All products</h3>
+        <ul class="ranks" id="ranks"></ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="heat-title">
+      <div class="panel-head with-control">
+        <div>
+          <h2 id="heat-title">What sold when</h2>
+          <p id="heat-sub">GMV by product and block. Darker means more.</p>
+        </div>
+        <fieldset class="segmented small" aria-label="Heatmap scale">
+          <legend>Shade by</legend>
+          <label><input type="radio" name="heatScale" value="row" checked><span>Each product's own peak</span></label>
+          <label><input type="radio" name="heatScale" value="all"><span>One scale for all</span></label>
+        </fieldset>
+      </div>
+      <div class="chart" id="chart-heat"></div>
+      <div class="scale-legend" id="heat-legend"></div>
+    </section>
+
+    <div class="split wide-left">
+      <section class="panel" aria-labelledby="disc-title">
+        <div class="panel-head">
+          <h2 id="disc-title">Discounts through the night</h2>
+          <p>Share of orders in each block that used a discount.</p>
+        </div>
+        <div class="chart" id="chart-discount"></div>
+      </section>
+      <section class="panel" aria-labelledby="promo-title">
+        <div class="panel-head">
+          <h2 id="promo-title">Discount window vs the rest</h2>
+          <p id="promo-sub"></p>
+        </div>
+        <dl class="compare" id="promo-compare"></dl>
+        <h3 class="minor">Discount sizes</h3>
+        <table class="data compact" id="table-tiers"></table>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="leak-title">
+      <div class="panel-head">
+        <h2 id="leak-title">Money that didn't stick</h2>
+        <p id="leak-sub">Cancelled and refunded orders per block, at their order value.</p>
+      </div>
+      <div class="legend" id="leak-legend"></div>
+      <div class="chart" id="chart-leak"></div>
+      <div class="table-scroll">
+        <table class="data" id="table-leak"></table>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="buyers-title">
+        <div class="panel-head">
+          <h2 id="buyers-title">Orders per buyer</h2>
+          <p id="buyers-sub"></p>
+        </div>
+        <div class="chart" id="chart-buyers"></div>
+      </section>
+      <section class="panel" aria-labelledby="new-title">
+        <div class="panel-head">
+          <h2 id="new-title">First-time buyers per block</h2>
+          <p>Buyers placing their first order of the night, any status.</p>
+        </div>
+        <div class="chart" id="chart-new"></div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="clean-title" id="cleaning">
+      <div class="panel-head">
+        <h2 id="clean-title">How the messy rows were handled</h2>
+        <p>Every rule that touched at least one row, the money in those rows, and the reason. Open a row to see which orders it hit.</p>
+      </div>
+      <ol class="ledger" id="ledger"></ol>
+      <div class="table-scroll">
+        <table class="data rules" id="table-rules"></table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div>
+      <h2 class="minor">Take the numbers with you</h2>
+      <div class="downloads" id="downloads"></div>
+    </div>
+    <p>
+      The same cleaning runs from the command line after every stream:
+      <code>node scripts/report.mjs your-export.csv</code>.
+      Times are shown in the stream's own timezone.
+    </p>
+  </footer>
+
+  <div class="drop" id="drop" aria-hidden="true"><p>Drop the CSV to load it</p></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

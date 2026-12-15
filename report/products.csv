@@ -1,0 +1,9 @@
+rank,product_id,product_name,gmv,share,orders,units,cancelled_orders,refunded_orders
+1,P101,Watercolor Pan Kit,12142.20,28.8%,312,440,24,12
+2,P100,Glitter Gel Pen Set (24 ct),6299.40,15.0%,375,533,21,19
+3,P103,Mini Easel Bundle,6286.60,14.9%,127,187,7,9
+4,P104,Chunky Yarn 6 Pack,5078.70,12.1%,164,234,9,8
+5,P107,Paint Marker 12 Pack,4007.20,9.5%,189,272,6,8
+6,P102,Washi Tape Mega Pack,3427.20,8.1%,263,387,15,19
+7,P106,Embroidery Starter Kit,2560.25,6.1%,95,136,11,2
+8,P105,Sticker Sheet Grab Bag,2328.90,5.5%,276,397,18,11
