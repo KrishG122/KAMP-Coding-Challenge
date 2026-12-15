@@ -115,3 +115,13 @@ test('quoted fields and CRLF line endings parse', () => {
   const rows = parseCsv('a,b\r\n"x, y","say ""hi"""\r\n');
   assert.deepEqual([rows[0].a, rows[0].b], ['x, y', 'say "hi"']);
 });
+
+test('a product name that disagrees with its ID takes the usual name', () => {
+  const { cleaned, summary } = run([
+    'KO-1,2026-11-14T19:00:00-05:00,B1,P1,Pens,1,10.00,0.00,completed',
+    'KO-2,2026-11-14T19:01:00-05:00,B2,P1,Pens,1,10.00,0.00,completed',
+    'KO-3,2026-11-14T19:02:00-05:00,B3,P1,pens!!,1,10.00,0.00,completed',
+  ]);
+  assert.ok(codes(cleaned).includes('name_mismatch'));
+  assert.deepEqual(summary.products.map(p => [p.name, p.orders]), [['Pens', 3]]);
+});

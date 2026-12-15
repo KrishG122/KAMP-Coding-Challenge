@@ -87,7 +87,7 @@ It writes `report.md` (the tables above plus the host note), `gmv_by_block.csv`,
 
 ## Checking the numbers
 
-- `npm test` runs 12 tests on the pipeline: the sample's totals, every messy row being caught exactly once, and synthetic edge cases.
+- `npm test` runs 13 tests on the pipeline: the sample's totals, every messy row being caught exactly once, and synthetic edge cases.
 - `npm run verify` is a separate Python script written without the JavaScript pipeline. It reaches the same $42,130.45, the same value in all 18 blocks to the cent, and the same top 3, in both refund modes.
 
 ## Layout
