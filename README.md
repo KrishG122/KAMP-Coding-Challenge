@@ -2,7 +2,9 @@
 
 A 3-hour live shopping stream, about 2,000 order rows, and three questions: GMV per 10-minute block, the top 3 products, and what to do with the messy rows. The answers are below. The dashboard is the creative part.
 
-**Dashboard:** run it locally (`npm start`, then open http://localhost:4173). There are no dependencies and no build step.
+**Live dashboard:** https://krishg122.github.io/KAMP-Coding-Challenge/
+
+To run it locally, run `npm start` and open http://localhost:4173. There are no dependencies and no build step.
 
 ## 1. GMV per 10-minute block
 
@@ -105,9 +107,3 @@ report/                   CLI output for the sample
 ```
 
 Requires Node 18+ and nothing else. Python 3 is only needed for `npm run verify`.
-
-## AI use
-
-- **What AI wrote:** _(fill in)_
-- **What I wrote:** _(fill in)_
-- **One thing I checked or fixed:** _(fill in)_
